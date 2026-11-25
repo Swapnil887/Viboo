@@ -1,0 +1,298 @@
+### Viboo API collection
+### VS Code extension: REST Client
+### Start the server before running requests.
+### Update the IDs below with values returned by your create APIs.
+
+@baseUrl = http://localhost:5000/api
+
+@brandId = YOUR_BRAND_ID
+@categoryId = YOUR_CATEGORY_ID
+@attributeId = YOUR_ATTRIBUTE_ID
+@attributeValueId = YOUR_ATTRIBUTE_VALUE_ID
+@categoryAttributeId = YOUR_CATEGORY_ATTRIBUTE_ID
+@warehouseId = YOUR_WAREHOUSE_ID
+@productId = YOUR_PRODUCT_ID
+@fabricAttributeId = YOUR_FABRIC_ATTRIBUTE_ID
+@cottonValueId = YOUR_COTTON_ATTRIBUTE_VALUE_ID
+@sizeOptionId = YOUR_SIZE_OPTION_ID
+@colorOptionId = YOUR_COLOR_OPTION_ID
+@sizeSmallValueId = YOUR_SIZE_SMALL_VALUE_ID
+@sizeMediumValueId = YOUR_SIZE_MEDIUM_VALUE_ID
+@sizeLargeValueId = YOUR_SIZE_LARGE_VALUE_ID
+@colorBlackValueId = YOUR_COLOR_BLACK_VALUE_ID
+@colorWhiteValueId = YOUR_COLOR_WHITE_VALUE_ID
+@variantId = YOUR_VARIANT_ID
+
+### --------------------------------------------------
+### 1. BRANDS
+### --------------------------------------------------
+
+### Create brand
+POST {{baseUrl}}/brands
+Content-Type: application/json
+
+{
+  "name": "Viboo",
+  "slug": "viboo",
+  "logoUrl": "https://example.com/viboo-logo.png"
+}
+
+### Get all brands (if this GET route is registered)
+GET {{baseUrl}}/brands
+
+
+### --------------------------------------------------
+### 2. CATEGORIES
+### --------------------------------------------------
+
+
+### Create parent category
+GET {{baseUrl}}/products/filter?filter={"category":["clothing"]}
+Content-Type: application/json
+
+
+### Create parent category
+GET {{baseUrl}}/category/filter
+Content-Type: application/json
+
+
+### Create parent category
+GET {{baseUrl}}/categories?categoryIds=f0d13578-f36d-4bfb-80c5-9dbea1a969ea
+Content-Type: application/json
+
+### Create parent category
+GET {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Footwear",
+  "slug": "toys",
+  "description": "Toys for all",
+  "imageUrl": "https://example.com/clothing.jpg"
+}
+
+### Create child category (use an existing parent category ID)
+POST {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Puzzles",
+  "slug": "puzzles",
+  "description": "Stylish Puzzles",
+  "parentId": "35cc78c7-3061-4d9b-8cdd-5bd3dec049e6"
+}
+
+### Assign attributes to a category
+POST {{baseUrl}}/categories/38d7c935-22f5-41c4-8dfb-5b656ad5708c/attributes
+Content-Type: application/json
+
+{
+  "attributes": [
+    {
+      "attributeId": "c9ae4857-65cf-4780-81bb-28a4477a43dc",
+      "isRequired": true,
+      "isFilterable": true
+    }
+  ]
+}
+
+
+### --------------------------------------------------
+### 3. ATTRIBUTES
+### --------------------------------------------------
+
+### Create attribute
+GET {{baseUrl}}/attributes?id=f71345df-212e-4314-bfa1-d55f71b0a55c
+Content-Type: application/json
+
+### Create attribute
+POST {{baseUrl}}/attributes
+Content-Type: application/json
+
+{
+  "name": "Recommended Age",
+  "slug": "recommended-age",
+  "dataType": "SELECT",
+  "isFilterable": true,
+  "isSearchable": true
+}
+
+### Create values for an attribute
+POST {{baseUrl}}/attributes/c9ae4857-65cf-4780-81bb-28a4477a43dc/values
+Content-Type: application/json
+
+{
+  "values": ["1year", "2year", "not available"]
+}
+
+
+### --------------------------------------------------
+### 4. WAREHOUSES
+### --------------------------------------------------
+
+### Create warehouse
+POST {{baseUrl}}/warehouses
+Content-Type: application/json
+
+{
+  "name": "Main Warehouse",
+  "code": "WH-001",
+  "address": "Indore, Madhya Pradesh, India"
+}
+
+
+### --------------------------------------------------
+### 5. PRODUCTS
+### --------------------------------------------------
+
+### Create basic product with brand and category
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Men Cotton T-Shirt",
+  "slug": "men-cotton-t-shirt",
+  "description": "Premium cotton regular fit t-shirt",
+  "productType": "PHYSICAL",
+  "status": "DRAFT",
+  "brandId": "{{brandId}}",
+  "isFeatured": false,
+  "categoryIds": [
+    "{{categoryId}}"
+  ]
+}
+
+### Get product varient details by ID
+GET {{baseUrl}}/products/varient?variant=39e5bdb2-6e90-450a-be7f-7086ee72df94
+
+### Get product details by ID
+GET {{baseUrl}}/products/34de7127-2a94-475a-9443-cdfae897b244
+
+### Get products (pagination)
+GET {{baseUrl}}/products
+
+### Search products
+GET {{baseUrl}}/products?search=tshirt
+
+### Filter products by status
+GET {{baseUrl}}/products?status=ACTIVE
+
+### Filter products by category
+GET {{baseUrl}}/products?categoryId={{categoryId}}
+
+### Search + category + status
+GET {{baseUrl}}/products?page=1&limit=10&search=tshirt&status=ACTIVE&categoryId={{categoryId}}
+
+### Add product attributes (SELECT attribute example)
+POST {{baseUrl}}/products/{{productId}}/attributes
+Content-Type: application/json
+
+{
+  "attributes": [
+    {
+      "attributeId": "{{fabricAttributeId}}",
+      "attributeValueId": "{{cottonValueId}}"
+    }
+  ]
+}
+
+
+### Create product options (Size and Color)
+GET {{baseUrl}}/products/options/b8a30584-7529-4d31-98bf-10f165557d1d
+
+### Create product options (Size and Color)
+POST {{baseUrl}}/products/{{productId}}/options
+Content-Type: application/json
+
+{
+  "options": [
+    { "name": "Size" },
+    { "name": "Color" }
+  ]
+}
+
+### Add values to Size option
+POST {{baseUrl}}/products/options/{{sizeOptionId}}/values
+Content-Type: application/json
+
+{
+  "values": ["S", "M", "L", "XL"]
+}
+
+### Add values to Color option
+POST {{baseUrl}}/products/options/{{colorOptionId}}/values
+Content-Type: application/json
+
+{
+  "values": ["Black", "White", "Blue"]
+}
+
+### Create product variants
+POST {{baseUrl}}/products/{{productId}}/variants
+Content-Type: application/json
+
+{
+  "variants": [
+    {
+      "sku": "TSH-S-BLK",
+      "optionValueIds": [
+        "{{sizeSmallValueId}}",
+        "{{colorBlackValueId}}"
+      ]
+    },
+    {
+      "sku": "TSH-M-BLK",
+      "optionValueIds": [
+        "{{sizeMediumValueId}}",
+        "{{colorBlackValueId}}"
+      ]
+    },
+    {
+      "sku": "TSH-L-WHT",
+      "optionValueIds": [
+        "{{sizeLargeValueId}}",
+        "{{colorWhiteValueId}}"
+      ]
+    }
+  ]
+}
+
+### Add price to a variant
+POST {{baseUrl}}/products/variants/{{variantId}}/prices
+Content-Type: application/json
+
+{
+  "price": 499,
+  "compareAtPrice": 799,
+  "currency": "INR"
+}
+
+### Add product-level images
+POST {{baseUrl}}/products/{{productId}}/images
+Content-Type: application/json
+
+{
+  "images": [
+    {
+      "url": "https://example.com/tshirt-front.jpg",
+      "altText": "T-shirt front view"
+    },
+    {
+      "url": "https://example.com/tshirt-back.jpg",
+      "altText": "T-shirt back view"
+    }
+  ]
+}
+
+### Add inventory to a variant
+POST {{baseUrl}}/products/variants/{{variantId}}/inventory
+Content-Type: application/json
+
+{
+  "warehouseId": "{{warehouseId}}",
+  "quantity": 100
+}
+
+### Filter products by dynamic SELECT attributes
+### Example: Fabric = Cotton AND Color = Black
+GET {{baseUrl}}/products?attributes=fabric:cotton,color:black
