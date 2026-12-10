@@ -8,6 +8,12 @@ const {
   logoutUser
 } = require("../controllers/user.controller");
 const authenticateUser = require("../Middlewares/auth.middleware");
+const { getAllUsers } = require("../controllers/admin/user.controller");
+
+// getAllUsers
+
+
+router.get("/admin", getAllUsers);
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
