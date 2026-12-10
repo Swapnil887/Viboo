@@ -1,0 +1,340 @@
+[
+  // level 1
+  {
+    "category": {
+      "id": "category1",
+      "name": "cloth"
+    },
+    "attribute": {
+      "id": "attribute1",
+      "name": "fabric"
+    },
+    "brand": {
+      "id": "brand1",
+      "name": "XYZ"
+    }
+  },
+  // level 2
+  {
+    "categoryAttribut": [
+      {
+        "id": "categoryAttribut1",
+        "category": {
+          "id": "category1",
+          "name": "cloth"
+        },
+        "attribute": {
+          "id": "attribute1",
+          "name": "fabric"
+        },
+        "isFilterable": true
+      },
+      {
+        "id": "categoryAttribut2",
+        "category": {
+          "id": "category1",
+          "name": "cloth"
+        },
+        "attribute": {
+          "id": "attribute1",
+          "name": "plastic"
+        },
+        "isFilterable": true
+      }
+    ],
+    "attributValue": [
+      {
+        "id": "attributValue1",
+        "attribute": {
+          "id": "attribute1",
+          "name": "fabric"
+        },
+        "value": "cotton"
+      },
+      {
+        "id": "attributValue2",
+        "attribute": {
+          "id": "attribute1",
+          "name": "fabric"
+        },
+        "value": "poleystor"
+      }
+    ],
+    "product": [
+      {
+        "id": "product1",
+        "brand": {
+          "id": "brand1",
+          "name": "XYZ"
+        },
+        "name": "HAt for man"
+      },
+      {
+        "id": "product2",
+        "brand": {
+          "id": "brand1",
+          "name": "XYZ"
+        },
+        "name": "T-shirt for man"
+      }
+    ]
+  },
+  // level 3
+  {
+    "productCategory": [
+      {
+        "id": "productCategory1",
+        "isPrimary": true,
+        "productId": {
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "HAt for man"
+        },
+        "category": {
+          "id": "category1",
+          "name": "cloth"
+        }
+      }
+    ],
+    "productAttributeValue": [
+      {
+        "id": "productAttributeValue1",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "HAt for man"
+        },
+
+        "attributeid": {
+          "id": "attribute1",
+          "name": "fabric"
+        },
+        "attributeValue": {
+          "attribute": {
+            "id": "attribute1",
+            "name": "fabric"
+          },
+          "value": "cotton"
+        }
+      }
+    ],
+    "productOption": [
+      {
+        "id": "productOption1",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "HAt for man"
+        },
+        "name": "size"
+      },
+      {
+        "id": "productOption2",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "HAt for man"
+        },
+        "name": "color"
+      }
+    ],
+    "productVarient": [
+      {
+        "id": "productVarient1",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "HAt for man"
+        },
+        "weight": "100g"
+      },
+      {
+        "id": "productVarient2",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "Hat for man"
+        },
+        "weight": "200g"
+      }
+    ]
+  },
+  // level 4
+  {
+    "productOptionValue": [
+      {
+        "id": "productOptionValue1",
+        "optionid": {
+          "id": "productOption1",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "name": "size"
+        },
+        "value": "xl"
+      },
+      {
+        "id": "productOptionValue1",
+        "optionid": {
+          "id": "productOption1",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "name": "size"
+        },
+        "value": "2xl"
+      },
+      {
+        "id": "productOptionValue3",
+        "optionid": {
+          "id": "productOption2",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "name": "color"
+        },
+        "value": "red"
+      },
+      {
+        "id": "productOptionValue4",
+        "optionid": {
+          "id": "productOption2",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "name": "color"
+        },
+        "value": "black"
+      }
+    ],
+    "productImage": [
+      {
+        "id": "productImage1",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "Hat for man"
+        }
+      },
+      {
+        "id": "productImage2",
+        "productId": {
+          "id": "product1",
+          "brand": {
+            "id": "brand1",
+            "name": "XYZ"
+          },
+          "name": "Hat for man"
+        }
+      }
+    ],
+    "productPrice": [
+      {
+        "id": "productPrice1",
+        "variantId": {
+          "id": "productVarient1",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "weight": "100g"
+        }
+      },
+      {
+        "id": "productPrice2",
+        "variantId": {
+          "id": "productVarient2",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "weight": "200g"
+        }
+      }
+    ]
+  },
+  // level 5
+  {
+    "varientOptionValue": [
+      {
+        "id": "varientOptionValue1",
+        "variantId": {
+          "id": "productVarient1",
+          "productId": {
+            "id": "product1",
+            "brand": {
+              "id": "brand1",
+              "name": "XYZ"
+            },
+            "name": "HAt for man"
+          },
+          "weight": "100g"
+        },
+        "optionvalueid": {
+          "id": "productOptionValue1",
+          "optionid": {
+            "id": "productOption1",
+            "productId": {
+              "id": "product1",
+              "brand": {
+                "id": "brand1",
+                "name": "XYZ"
+              },
+              "name": "HAt for man"
+            },
+            "name": "size"
+          },
+          "value": "xl"
+        }
+      }
+    ]
+  }
+]

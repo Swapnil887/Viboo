@@ -11,6 +11,16 @@ async function startServer() {
 
     console.log("PostgreSQL connected successfully");
 
+    const result = await prisma.$queryRaw`
+    SELECT current_user, current_database()
+`;
+
+console.log(result);
+
+    const userCount = await prisma.user.count();
+
+    console.log("User table accessible:", userCount);
+
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });

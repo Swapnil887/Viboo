@@ -29,7 +29,7 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@viboo.com
       PGADMIN_DEFAULT_PASSWORD: admin123
-
+ 
     ports:
       - "5050:80"
 
