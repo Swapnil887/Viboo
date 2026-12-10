@@ -6,13 +6,13 @@ const path = require("path");
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
 
-    // ssl: {
-    //     ca: fs.readFileSync(
-    //         path.join(__dirname, "../certs/global-bundle.pem"),
-    //         "utf8"
-    //     ),
-    //     rejectUnauthorized: true,
-    // },
+    ssl: {
+        ca: fs.readFileSync(
+            path.join(__dirname, "../certs/global-bundle.pem"),
+            "utf8"
+        ),
+        rejectUnauthorized: true,
+    },
 });
 
 const prisma = new PrismaClient({
