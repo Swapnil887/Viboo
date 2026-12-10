@@ -274,6 +274,14 @@ export const PaymentStatus: {
 
 export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
 
+
+export const PaymentMethod: {
+  COD: 'COD',
+  ONLINE: 'ONLINE'
+};
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
 }
 
 export type AttributeType = $Enums.AttributeType
@@ -327,6 +335,10 @@ export const OrderStatus: typeof $Enums.OrderStatus
 export type PaymentStatus = $Enums.PaymentStatus
 
 export const PaymentStatus: typeof $Enums.PaymentStatus
+
+export type PaymentMethod = $Enums.PaymentMethod
+
+export const PaymentMethod: typeof $Enums.PaymentMethod
 
 /**
  * ##  Prisma Client ʲˢ
@@ -34294,6 +34306,9 @@ export namespace Prisma {
     userId: string | null
     status: $Enums.OrderStatus | null
     paymentStatus: $Enums.PaymentStatus | null
+    paymentMethod: $Enums.PaymentMethod | null
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
     subtotal: Decimal | null
     discountAmount: Decimal | null
     shippingAmount: Decimal | null
@@ -34320,6 +34335,9 @@ export namespace Prisma {
     userId: string | null
     status: $Enums.OrderStatus | null
     paymentStatus: $Enums.PaymentStatus | null
+    paymentMethod: $Enums.PaymentMethod | null
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
     subtotal: Decimal | null
     discountAmount: Decimal | null
     shippingAmount: Decimal | null
@@ -34346,6 +34364,9 @@ export namespace Prisma {
     userId: number
     status: number
     paymentStatus: number
+    paymentMethod: number
+    razorpayOrderId: number
+    razorpayPaymentId: number
     subtotal: number
     discountAmount: number
     shippingAmount: number
@@ -34390,6 +34411,9 @@ export namespace Prisma {
     userId?: true
     status?: true
     paymentStatus?: true
+    paymentMethod?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
     subtotal?: true
     discountAmount?: true
     shippingAmount?: true
@@ -34416,6 +34440,9 @@ export namespace Prisma {
     userId?: true
     status?: true
     paymentStatus?: true
+    paymentMethod?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
     subtotal?: true
     discountAmount?: true
     shippingAmount?: true
@@ -34442,6 +34469,9 @@ export namespace Prisma {
     userId?: true
     status?: true
     paymentStatus?: true
+    paymentMethod?: true
+    razorpayOrderId?: true
+    razorpayPaymentId?: true
     subtotal?: true
     discountAmount?: true
     shippingAmount?: true
@@ -34555,6 +34585,9 @@ export namespace Prisma {
     userId: string
     status: $Enums.OrderStatus
     paymentStatus: $Enums.PaymentStatus
+    paymentMethod: $Enums.PaymentMethod
+    razorpayOrderId: string | null
+    razorpayPaymentId: string | null
     subtotal: Decimal
     discountAmount: Decimal
     shippingAmount: Decimal
@@ -34600,6 +34633,9 @@ export namespace Prisma {
     userId?: boolean
     status?: boolean
     paymentStatus?: boolean
+    paymentMethod?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
     subtotal?: boolean
     discountAmount?: boolean
     shippingAmount?: boolean
@@ -34629,6 +34665,9 @@ export namespace Prisma {
     userId?: boolean
     status?: boolean
     paymentStatus?: boolean
+    paymentMethod?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
     subtotal?: boolean
     discountAmount?: boolean
     shippingAmount?: boolean
@@ -34656,6 +34695,9 @@ export namespace Prisma {
     userId?: boolean
     status?: boolean
     paymentStatus?: boolean
+    paymentMethod?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
     subtotal?: boolean
     discountAmount?: boolean
     shippingAmount?: boolean
@@ -34683,6 +34725,9 @@ export namespace Prisma {
     userId?: boolean
     status?: boolean
     paymentStatus?: boolean
+    paymentMethod?: boolean
+    razorpayOrderId?: boolean
+    razorpayPaymentId?: boolean
     subtotal?: boolean
     discountAmount?: boolean
     shippingAmount?: boolean
@@ -34703,7 +34748,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "userId" | "status" | "paymentStatus" | "subtotal" | "discountAmount" | "shippingAmount" | "taxAmount" | "totalAmount" | "currency" | "shippingFirstName" | "shippingLastName" | "shippingPhone" | "shippingAddress1" | "shippingAddress2" | "shippingLandmark" | "shippingCity" | "shippingState" | "shippingPostalCode" | "shippingCountry" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+  export type OrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "orderNumber" | "userId" | "status" | "paymentStatus" | "paymentMethod" | "razorpayOrderId" | "razorpayPaymentId" | "subtotal" | "discountAmount" | "shippingAmount" | "taxAmount" | "totalAmount" | "currency" | "shippingFirstName" | "shippingLastName" | "shippingPhone" | "shippingAddress1" | "shippingAddress2" | "shippingLandmark" | "shippingCity" | "shippingState" | "shippingPostalCode" | "shippingCountry" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
   export type OrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
@@ -34728,6 +34773,9 @@ export namespace Prisma {
       userId: string
       status: $Enums.OrderStatus
       paymentStatus: $Enums.PaymentStatus
+      paymentMethod: $Enums.PaymentMethod
+      razorpayOrderId: string | null
+      razorpayPaymentId: string | null
       subtotal: Prisma.Decimal
       discountAmount: Prisma.Decimal
       shippingAmount: Prisma.Decimal
@@ -35176,6 +35224,9 @@ export namespace Prisma {
     readonly userId: FieldRef<"Order", 'String'>
     readonly status: FieldRef<"Order", 'OrderStatus'>
     readonly paymentStatus: FieldRef<"Order", 'PaymentStatus'>
+    readonly paymentMethod: FieldRef<"Order", 'PaymentMethod'>
+    readonly razorpayOrderId: FieldRef<"Order", 'String'>
+    readonly razorpayPaymentId: FieldRef<"Order", 'String'>
     readonly subtotal: FieldRef<"Order", 'Decimal'>
     readonly discountAmount: FieldRef<"Order", 'Decimal'>
     readonly shippingAmount: FieldRef<"Order", 'Decimal'>
@@ -36023,6 +36074,9 @@ export namespace Prisma {
     userId: 'userId',
     status: 'status',
     paymentStatus: 'paymentStatus',
+    paymentMethod: 'paymentMethod',
+    razorpayOrderId: 'razorpayOrderId',
+    razorpayPaymentId: 'razorpayPaymentId',
     subtotal: 'subtotal',
     discountAmount: 'discountAmount',
     shippingAmount: 'shippingAmount',
@@ -36317,6 +36371,20 @@ export namespace Prisma {
    * Reference to a field of type 'PaymentStatus[]'
    */
   export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod'
+   */
+  export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod[]'
+   */
+  export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
     
 
 
@@ -38334,6 +38402,9 @@ export namespace Prisma {
     userId?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFilter<"Order"> | $Enums.PaymentMethod
+    razorpayOrderId?: StringNullableFilter<"Order"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"Order"> | string | null
     subtotal?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
@@ -38362,6 +38433,9 @@ export namespace Prisma {
     userId?: SortOrder
     status?: SortOrder
     paymentStatus?: SortOrder
+    paymentMethod?: SortOrder
+    razorpayOrderId?: SortOrderInput | SortOrder
+    razorpayPaymentId?: SortOrderInput | SortOrder
     subtotal?: SortOrder
     discountAmount?: SortOrder
     shippingAmount?: SortOrder
@@ -38387,12 +38461,15 @@ export namespace Prisma {
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     orderNumber?: string
+    razorpayOrderId?: string
+    razorpayPaymentId?: string
     AND?: OrderWhereInput | OrderWhereInput[]
     OR?: OrderWhereInput[]
     NOT?: OrderWhereInput | OrderWhereInput[]
     userId?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFilter<"Order"> | $Enums.PaymentMethod
     subtotal?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
@@ -38413,7 +38490,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Order"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     items?: OrderItemListRelationFilter
-  }, "id" | "orderNumber">
+  }, "id" | "orderNumber" | "razorpayOrderId" | "razorpayPaymentId">
 
   export type OrderOrderByWithAggregationInput = {
     id?: SortOrder
@@ -38421,6 +38498,9 @@ export namespace Prisma {
     userId?: SortOrder
     status?: SortOrder
     paymentStatus?: SortOrder
+    paymentMethod?: SortOrder
+    razorpayOrderId?: SortOrderInput | SortOrder
+    razorpayPaymentId?: SortOrderInput | SortOrder
     subtotal?: SortOrder
     discountAmount?: SortOrder
     shippingAmount?: SortOrder
@@ -38455,6 +38535,9 @@ export namespace Prisma {
     userId?: StringWithAggregatesFilter<"Order"> | string
     status?: EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusWithAggregatesFilter<"Order"> | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodWithAggregatesFilter<"Order"> | $Enums.PaymentMethod
+    razorpayOrderId?: StringNullableWithAggregatesFilter<"Order"> | string | null
+    razorpayPaymentId?: StringNullableWithAggregatesFilter<"Order"> | string | null
     subtotal?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalWithAggregatesFilter<"Order"> | Decimal | DecimalJsLike | number | string
@@ -40595,6 +40678,9 @@ export namespace Prisma {
     orderNumber: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -40623,6 +40709,9 @@ export namespace Prisma {
     userId: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -40649,6 +40738,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -40677,6 +40769,9 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -40704,6 +40799,9 @@ export namespace Prisma {
     userId: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -40729,6 +40827,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -40755,6 +40856,9 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -42570,12 +42674,22 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type EnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
   export type OrderCountOrderByAggregateInput = {
     id?: SortOrder
     orderNumber?: SortOrder
     userId?: SortOrder
     status?: SortOrder
     paymentStatus?: SortOrder
+    paymentMethod?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
     subtotal?: SortOrder
     discountAmount?: SortOrder
     shippingAmount?: SortOrder
@@ -42610,6 +42724,9 @@ export namespace Prisma {
     userId?: SortOrder
     status?: SortOrder
     paymentStatus?: SortOrder
+    paymentMethod?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
     subtotal?: SortOrder
     discountAmount?: SortOrder
     shippingAmount?: SortOrder
@@ -42636,6 +42753,9 @@ export namespace Prisma {
     userId?: SortOrder
     status?: SortOrder
     paymentStatus?: SortOrder
+    paymentMethod?: SortOrder
+    razorpayOrderId?: SortOrder
+    razorpayPaymentId?: SortOrder
     subtotal?: SortOrder
     discountAmount?: SortOrder
     shippingAmount?: SortOrder
@@ -42682,6 +42802,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type EnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
   }
 
   export type ProductCreateNestedManyWithoutBrandInput = {
@@ -44658,6 +44788,10 @@ export namespace Prisma {
     set?: $Enums.PaymentStatus
   }
 
+  export type EnumPaymentMethodFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentMethod
+  }
+
   export type UserUpdateOneRequiredWithoutOrdersNestedInput = {
     create?: XOR<UserCreateWithoutOrdersInput, UserUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: UserCreateOrConnectWithoutOrdersInput
@@ -45163,6 +45297,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
   export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
@@ -45181,6 +45322,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
   }
 
   export type ProductCreateWithoutBrandInput = {
@@ -48728,6 +48879,9 @@ export namespace Prisma {
     orderNumber: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -48754,6 +48908,9 @@ export namespace Prisma {
     orderNumber: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -48889,6 +49046,9 @@ export namespace Prisma {
     userId?: StringFilter<"Order"> | string
     status?: EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFilter<"Order"> | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFilter<"Order"> | $Enums.PaymentMethod
+    razorpayOrderId?: StringNullableFilter<"Order"> | string | null
+    razorpayPaymentId?: StringNullableFilter<"Order"> | string | null
     subtotal?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFilter<"Order"> | Decimal | DecimalJsLike | number | string
@@ -49452,6 +49612,9 @@ export namespace Prisma {
     orderNumber: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -49479,6 +49642,9 @@ export namespace Prisma {
     userId: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -49557,6 +49723,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -49584,6 +49753,9 @@ export namespace Prisma {
     userId?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -50836,6 +51008,9 @@ export namespace Prisma {
     orderNumber: string
     status?: $Enums.OrderStatus
     paymentStatus?: $Enums.PaymentStatus
+    paymentMethod?: $Enums.PaymentMethod
+    razorpayOrderId?: string | null
+    razorpayPaymentId?: string | null
     subtotal: Decimal | DecimalJsLike | number | string
     discountAmount?: Decimal | DecimalJsLike | number | string
     shippingAmount?: Decimal | DecimalJsLike | number | string
@@ -50945,6 +51120,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -50971,6 +51149,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -50997,6 +51178,9 @@ export namespace Prisma {
     orderNumber?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    razorpayOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    razorpayPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
     subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     shippingAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string

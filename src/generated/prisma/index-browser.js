@@ -414,6 +414,9 @@ exports.Prisma.OrderScalarFieldEnum = {
   userId: 'userId',
   status: 'status',
   paymentStatus: 'paymentStatus',
+  paymentMethod: 'paymentMethod',
+  razorpayOrderId: 'razorpayOrderId',
+  razorpayPaymentId: 'razorpayPaymentId',
   subtotal: 'subtotal',
   discountAmount: 'discountAmount',
   shippingAmount: 'shippingAmount',
@@ -529,6 +532,11 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   PAID: 'PAID',
   FAILED: 'FAILED',
   REFUNDED: 'REFUNDED'
+};
+
+exports.PaymentMethod = exports.$Enums.PaymentMethod = {
+  COD: 'COD',
+  ONLINE: 'ONLINE'
 };
 
 exports.Prisma.ModelName = {

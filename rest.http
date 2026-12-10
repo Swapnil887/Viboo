@@ -47,7 +47,7 @@ GET {{baseUrl}}/brands
 
 
 ### Create parent category
-GET {{baseUrl}}/products/filter?filter={"category":["clothing"]}
+GET {{baseUrl}}/products/filter?filter={"attribute":{"age-group":["8-10-years"]}}
 Content-Type: application/json
 
 
@@ -57,7 +57,7 @@ Content-Type: application/json
 
 
 ### Create parent category
-GET {{baseUrl}}/categories?categoryIds=f0d13578-f36d-4bfb-80c5-9dbea1a969ea
+GET {{baseUrl}}/categories?categoryIds=60d680ac-124c-4fa8-a191-f8c0d2aa20e7
 Content-Type: application/json
 
 ### Create parent category
@@ -83,7 +83,7 @@ Content-Type: application/json
 }
 
 ### Assign attributes to a category
-POST {{baseUrl}}/categories/38d7c935-22f5-41c4-8dfb-5b656ad5708c/attributes
+GET {{baseUrl}}/categories/38d7c935-22f5-41c4-8dfb-5b656ad5708c/attributes
 Content-Type: application/json
 
 {
@@ -166,7 +166,7 @@ Content-Type: application/json
 GET {{baseUrl}}/products/varient?variant=39e5bdb2-6e90-450a-be7f-7086ee72df94
 
 ### Get product details by ID
-GET {{baseUrl}}/products/34de7127-2a94-475a-9443-cdfae897b244
+GET {{baseUrl}}/products/e9db68c3-897d-4007-b0da-7e9e255a162c
 
 ### Get products (pagination)
 GET {{baseUrl}}/products

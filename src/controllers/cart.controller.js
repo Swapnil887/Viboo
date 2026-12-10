@@ -39,6 +39,8 @@ const addToCart = async (req, res) => {
       0,
     );
 
+    console.log("availableStock",availableStock)
+
     // Get existing cart
     let cart = await prisma.cart.findUnique({
       where: { userId },

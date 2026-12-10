@@ -1,0 +1,127 @@
+### Viboo API collection
+### VS Code extension: REST Client
+### Start the server before running requests.
+### Update the IDs below with values returned by your create APIs.
+
+@baseUrl = http://localhost:5000/api
+
+
+
+
+### User register route
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+{
+  "firstName": "Swapnil",
+  "lastName": "Solanki",
+  "email": "swapnil@example.com",
+  "phone": "9876543210",
+  "password": "Swapnil@123"
+}
+
+
+
+
+### for catgegory listing page
+
+### Create parent category
+GET {{baseUrl}}/storefront/categories?showcategoryparent=false
+Content-Type: application/json
+
+### get all attributes and there value for category slug and their parent slug
+GET {{baseUrl}}/storefront/categories/jeans/filters
+
+
+### for product listing page
+
+### Get filtered products
+GET {{baseUrl}}/storefront/products?filter={"category":["clothing"]}&limit=1&page=1
+Content-Type: application/json
+
+
+### Get user cart
+GET {{baseUrl}}/storefront/cart
+Content-Type: application/json
+
+
+
+### Add product to user cart
+POST {{baseUrl}}/storefront/cart/items
+Content-Type: application/json
+
+{
+  "variantId":"88f14e15-3a09-4dbb-860d-6f1d4588d211",
+  "quantity":2
+}
+
+### Delete cart item using cart id
+patch {{baseUrl}}/storefront/cart/items/80e9df3e-db64-465c-ad02-13f93065da44
+Content-Type: application/json
+{
+  "quantity":2
+}
+
+### Delete cart item using cart id
+DELETE {{baseUrl}}/storefront/cart/items/80e9df3e-db64-465c-ad02-13f93065da44
+Content-Type: application/json
+
+
+
+### Address apis
+
+### Get address using token
+GET {{baseUrl}}/storefront/addresses
+Content-Type: application/json
+
+
+### post address using token
+POST {{baseUrl}}/storefront/addresses
+Content-Type: application/json
+
+{
+  "type": "SHIPPING",
+  "firstName": "Swapnil",
+  "lastName": "Solanki",
+  "phone": "9876543210",
+  "addressLine1": "House No. 123, Vijay Nagar",
+  "addressLine2": "Scheme No. 54",
+  "landmark": "Near C21 Mall",
+  "city": "Indore",
+  "state": "Madhya Pradesh",
+  "postalCode": "452010",
+  "country": "India",
+  "isDefault": true
+}
+
+
+
+
+
+### create order
+POST {{baseUrl}}/storefront/order
+Content-Type: application/json
+
+{
+  "addressId":""
+}
+
+### GET  user all orders
+GET {{baseUrl}}/storefront/orders/my-orders
+Content-Type: application/json
+
+### create RazorePay order
+GET {{baseUrl}}/storefront/orders/b3a7bf7c-e2bf-4391-bab4-344c54925302
+Content-Type: application/json
+
+
+### create RazorePay order
+POST {{baseUrl}}/storefront/payments/create-order
+Content-Type: application/json
+
+{
+  "orderId": "b3a7bf7c-e2bf-4391-bab4-344c54925302"
+}
+
+
+
+

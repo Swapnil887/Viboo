@@ -618,6 +618,11 @@ enum PaymentStatus {
   REFUNDED
 }
 
+enum PaymentMethod {
+  COD
+  ONLINE
+}
+
 model Order {
   id          String @id @default(uuid())
   orderNumber String @unique
@@ -627,6 +632,11 @@ model Order {
 
   status        OrderStatus   @default(PENDING)
   paymentStatus PaymentStatus @default(PENDING)
+
+  paymentMethod PaymentMethod @default(ONLINE)
+
+  razorpayOrderId   String? @unique
+  razorpayPaymentId String? @unique
 
   // Price summary
   subtotal       Decimal @db.Decimal(12, 2)

@@ -5,6 +5,8 @@ const getProductVariantDetails = async (req, res) => {
   try {
     const { variantId } = req.params;
 
+    // console.log("Received variantId:", variantId);
+
     const currentDate = new Date();
 
     const variant = await prisma.productVariant.findUnique({

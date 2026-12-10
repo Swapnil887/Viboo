@@ -1,0 +1,10 @@
+db_endpoint = viboo-postgres-db.c1m622680voc.ap-south-1.rds.amazonaws.com
+
+master_endpoint = viboo_admin
+master_password = 4mmnDV74xOLL6W93jBRO
+
+
+after connecting to rds 
+
+run - npx prisma migrate deploy (to add empty tables in databse)
+check tables created successfully - npx prisma migrate status

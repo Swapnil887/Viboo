@@ -56,6 +56,7 @@ const registerUser = async (req, res) => {
 };
 
 // Login User
+
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -109,7 +110,26 @@ const loginUser = async (req, res) => {
       expiresIn: process.env.JWT_REFRESH_EXPIRES_IN || "7d",
     });
 
-    res.status(200).json({
+    // Store access token in HTTP-only cookie
+    res.cookie("accessToken", accessToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      // maxAge: 15 * 60 * 1000,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
+    // Store refresh token in HTTP-only cookie
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
+    return res.status(200).json({
       success: true,
       message: "Login successful",
       data: {
@@ -122,12 +142,10 @@ const loginUser = async (req, res) => {
           isEmailVerified: user.isEmailVerified,
           isGoogleVerified: user.isGoogleVerified,
         },
-        accessToken,
-        refreshToken,
       },
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: error.message,
     });
@@ -173,8 +191,33 @@ const getMyProfile = async (req, res) => {
   }
 };
 
+const logoutUser = async (req, res) => {
+  try {
+    const cookieOptions = {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
+    };
+
+    res.clearCookie("accessToken", cookieOptions);
+    res.clearCookie("refreshToken", cookieOptions);
+
+    return res.status(200).json({
+      success: true,
+      message: "Logout successful",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getMyProfile,
+  logoutUser,
 };

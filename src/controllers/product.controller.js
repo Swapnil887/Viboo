@@ -220,6 +220,402 @@ const createProduct = async (req, res) => {
   }
 };
 
+const updateProduct = async (req, res) => {
+  try {
+    const { productId } = req.params;
+
+    const {
+      name,
+      slug,
+      description,
+      productType,
+      status,
+      brandId,
+      isFeatured,
+      categoryIds,
+      attributes,
+      options,
+    } = req.body;
+
+    // 1. Validate product ID
+    if (!productId) {
+      return res.status(400).json({
+        success: false,
+        message: "Product ID is required",
+      });
+    }
+
+    // 2. Check whether product exists
+    const existingProduct = await prisma.product.findUnique({
+      where: { id: productId },
+      include: {
+        categories: true,
+        productAttributes: true,
+        productOptions: {
+          include: {
+            values: true,
+          },
+        },
+      },
+    });
+
+    if (!existingProduct) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    // 3. Validate basic fields
+    if (name !== undefined && !name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Product name cannot be empty",
+      });
+    }
+
+    if (slug !== undefined && !slug.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Product slug cannot be empty",
+      });
+    }
+
+    // 4. Validate arrays
+    if (
+      (categoryIds !== undefined && !Array.isArray(categoryIds)) ||
+      (attributes !== undefined && !Array.isArray(attributes)) ||
+      (options !== undefined && !Array.isArray(options))
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Categories, attributes and options must be arrays",
+      });
+    }
+
+    // 5. Validate attributes
+    if (attributes !== undefined) {
+      for (const item of attributes) {
+        if (!item.attributeId) {
+          return res.status(400).json({
+            success: false,
+            message: "Every attribute must have an attributeId",
+          });
+        }
+
+        const valueCount = [
+          item.attributeValueId,
+          item.valueText,
+          item.valueNumber,
+          item.valueBoolean,
+        ].filter((value) => value !== undefined && value !== null).length;
+
+        if (valueCount !== 1) {
+          return res.status(400).json({
+            success: false,
+            message: "Each attribute must have exactly one value",
+          });
+        }
+      }
+    }
+
+    // 6. Validate options
+    if (options !== undefined) {
+      for (const option of options) {
+        if (!option.name || !option.slug) {
+          return res.status(400).json({
+            success: false,
+            message: "Every option must have a name and slug",
+          });
+        }
+
+        if (!Array.isArray(option.values) || option.values.length === 0) {
+          return res.status(400).json({
+            success: false,
+            message: `Option ${option.name} must have at least one value`,
+          });
+        }
+
+        for (const item of option.values) {
+          if (!item.value || !item.slug) {
+            return res.status(400).json({
+              success: false,
+              message: `Every value in ${option.name} must have a value and slug`,
+            });
+          }
+        }
+      }
+    }
+
+    // 7. Prepare product update data
+    const updateData = {
+      ...(name !== undefined && { name }),
+      ...(description !== undefined && { description }),
+      ...(productType !== undefined && { productType }),
+      ...(status !== undefined && { status }),
+      ...(isFeatured !== undefined && { isFeatured }),
+
+      ...(brandId !== undefined && {
+        brand: brandId ? { connect: { id: brandId } } : { disconnect: true },
+      }),
+
+      // Update categories only if provided
+      ...(categoryIds !== undefined && {
+        categories: {
+          deleteMany: {},
+          create: categoryIds.map((categoryId, index) => ({
+            category: {
+              connect: { id: categoryId },
+            },
+            isPrimary: index === 0,
+          })),
+        },
+      }),
+
+      // Update attributes only if provided
+      ...(attributes !== undefined && {
+        productAttributes: {
+          deleteMany: {},
+          create: attributes.map((item) => ({
+            attribute: {
+              connect: { id: item.attributeId },
+            },
+
+            ...(item.attributeValueId && {
+              attributeValue: {
+                connect: { id: item.attributeValueId },
+              },
+            }),
+
+            valueText: item.valueText ?? null,
+            valueNumber: item.valueNumber ?? null,
+            valueBoolean: item.valueBoolean ?? null,
+          })),
+        },
+      }),
+
+      // Update options only if provided
+      ...(options !== undefined && {
+        productOptions: {
+          deleteMany: {},
+          create: options.map((option) => ({
+            name: option.name,
+            slug: option.slug,
+
+            values: {
+              create: option.values.map((item, index) => ({
+                value: item.value,
+                slug: item.slug,
+                sortOrder: item.sortOrder ?? index,
+              })),
+            },
+          })),
+        },
+      }),
+    };
+
+    // 8. Update product
+
+    const updatedProduct = await prisma.$transaction(async (tx) => {
+      // A. Resolve attributes and attribute values
+      const resolvedAttributes = [];
+
+      if (attributes !== undefined) {
+        for (const item of attributes) {
+          // Find or create Attribute
+          const attribute = await tx.attribute.upsert({
+            where: {
+              slug: item.attributeSlug,
+            },
+            update: {},
+            create: {
+              name: item.attributeName,
+              slug: item.attributeSlug,
+              dataType: item.attributeDataType,
+            },
+          });
+
+          let attributeValueId = item.attributeValueId ?? null;
+
+          // Find or create AttributeValue
+          if (item.attributeValue) {
+            const attributeValue = await tx.attributeValue.upsert({
+              where: {
+                attributeId_slug: {
+                  attributeId: attribute.id,
+                  slug: item.attributeValue.slug,
+                },
+              },
+              update: {
+                value: item.attributeValue.value,
+              },
+              create: {
+                attributeId: attribute.id,
+                value: item.attributeValue.value,
+                slug: item.attributeValue.slug,
+              },
+            });
+
+            attributeValueId = attributeValue.id;
+          }
+
+          resolvedAttributes.push({
+            attributeId: attribute.id,
+            attributeValueId,
+            valueText: item.valueText ?? null,
+            valueNumber: item.valueNumber ?? null,
+            valueBoolean: item.valueBoolean ?? null,
+          });
+        }
+
+        // Replace product attribute mappings
+        await tx.productAttributeValue.deleteMany({
+          where: { productId },
+        });
+
+        for (const item of resolvedAttributes) {
+          await tx.productAttributeValue.create({
+            data: {
+              productId,
+              ...item,
+            },
+          });
+        }
+      }
+
+      // B. Resolve product options and option values
+      if (options !== undefined) {
+        for (const option of options) {
+          // Find or create ProductOption
+          const productOption = await tx.productOption.upsert({
+            where: {
+              productId_slug: {
+                productId,
+                slug: option.slug,
+              },
+            },
+            update: {
+              name: option.name,
+            },
+            create: {
+              productId,
+              name: option.name,
+              slug: option.slug,
+            },
+          });
+
+          // Find or create ProductOptionValue
+          for (let index = 0; index < option.values.length; index++) {
+            const item = option.values[index];
+
+            await tx.productOptionValue.upsert({
+              where: {
+                optionId_slug: {
+                  optionId: productOption.id,
+                  slug: item.slug,
+                },
+              },
+              update: {
+                value: item.value,
+                sortOrder: item.sortOrder ?? index,
+              },
+              create: {
+                optionId: productOption.id,
+                value: item.value,
+                slug: item.slug,
+                sortOrder: item.sortOrder ?? index,
+              },
+            });
+          }
+        }
+      }
+
+      // C. Update main product
+      return await tx.product.update({
+        where: { id: productId },
+
+        data: {
+          ...(name !== undefined && { name }),
+          ...(slug !== undefined && { slug }),
+          ...(description !== undefined && { description }),
+          ...(productType !== undefined && { productType }),
+          ...(status !== undefined && { status }),
+          ...(isFeatured !== undefined && { isFeatured }),
+
+          ...(brandId !== undefined && {
+            brand: brandId
+              ? { connect: { id: brandId } }
+              : { disconnect: true },
+          }),
+
+          ...(categoryIds !== undefined && {
+            categories: {
+              deleteMany: {},
+              create: categoryIds.map((categoryId, index) => ({
+                category: {
+                  connect: { id: categoryId },
+                },
+                isPrimary: index === 0,
+              })),
+            },
+          }),
+        },
+
+        include: {
+          brand: true,
+          categories: {
+            include: { category: true },
+          },
+          productAttributes: {
+            include: {
+              attribute: true,
+              attributeValue: true,
+            },
+          },
+          productOptions: {
+            include: {
+              values: {
+                orderBy: { sortOrder: "asc" },
+              },
+            },
+          },
+        },
+      });
+    });
+
+    // 9. Success response
+    return res.status(200).json({
+      success: true,
+      message: "Product updated successfully",
+      data: updatedProduct,
+    });
+  } catch (error) {
+    console.error("Update Product Error:", error);
+
+    if (error.code === "P2002") {
+      return res.status(409).json({
+        success: false,
+        message:
+          "A product or related record with this unique value already exists",
+        fields: error.meta?.target,
+      });
+    }
+
+    if (error.code === "P2003") {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid brand, category, attribute or attribute value ID",
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to update product",
+      error: error.message,
+    });
+  }
+};
+
 const addProductAttributes = async (req, res) => {
   try {
     const { productId } = req.params;
@@ -750,10 +1146,22 @@ const addVariantInventory = async (req, res) => {
 const getProductById = async (req, res) => {
   try {
     const { productId } = req.params;
+    // console.log('productId',productId)
+    const isValidUUID =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        productId,
+      );
+
+    // if (!isValidUUID) {
+    //   return res.status(400).json({
+    //     success: false,
+    //     message: "Invalid product ID",
+    //   });
+    // }
 
     const product = await prisma.product.findUnique({
       where: {
-        id: productId,
+        ...(isValidUUID ? { id: productId } : { slug: productId }),
       },
       include: {
         brand: true,
@@ -934,6 +1342,7 @@ const getProducts = async (req, res) => {
             },
           },
           productImages: true,
+          productVariants: true,
         },
       }),
 
@@ -1283,7 +1692,7 @@ const getFilteredProduct = async (req, res) => {
 
         return {
           id: variant.id,
-
+          sku: variant.sku,
           price: currentPrice ? Number(currentPrice.price) : null,
 
           compareAtPrice:
@@ -1387,4 +1796,5 @@ module.exports = {
   productVarients,
   getOptionValues,
   getFilteredProduct,
+  updateProduct,
 };

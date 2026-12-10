@@ -13,6 +13,7 @@ const {
   productVarients,
   getOptionValues,
   getFilteredProduct,
+  updateProduct
 } = require("../controllers/product.controller");
 
 const router = express.Router();
@@ -20,6 +21,10 @@ const router = express.Router();
 router.get("/filter", getFilteredProduct);
 
 router.get("/", getProducts);
+
+// updateProduct
+
+router.patch("/:productId", updateProduct);
 
 router.get("/variant", productVarients);
 

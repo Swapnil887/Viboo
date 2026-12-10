@@ -1,10 +1,67 @@
 const prisma = require("../config/database");
 const crypto = require("crypto");
 
+const getOrderById = async (req, res) => {
+  try {
+    const orderId = req.params.id;
+    const userId = req.user?.userId;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+    }
+
+    if (!orderId) {
+      return res.status(400).json({
+        success: false,
+        message: "Order ID is required",
+      });
+    }
+
+    const order = await prisma.order.findFirst({
+      where: {
+        id: orderId,
+        userId,
+      },
+      include: {
+        items: {
+          orderBy: {
+            createdAt: "asc",
+          },
+        },
+      },
+    });
+
+    if (!order) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Order fetched successfully",
+      data: {
+        order,
+      },
+    });
+  } catch (error) {
+    console.error("Get order error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Something went wrong while fetching order",
+    });
+  }
+};
+
 const createOrder = async (req, res) => {
   try {
     const userId = req.user.userId;
-    const { addressId } = req.body;
+    const { addressId, paymentMethod } = req.body;
 
     if (!addressId) {
       return res.status(400).json({
@@ -130,6 +187,7 @@ const createOrder = async (req, res) => {
           shippingState: address.state,
           shippingPostalCode: address.postalCode,
           shippingCountry: address.country,
+          paymentMethod: paymentMethod || "ONLINE",
 
           items: {
             create: orderItems,
@@ -137,13 +195,6 @@ const createOrder = async (req, res) => {
         },
         include: {
           items: true,
-        },
-      });
-
-      // 5. Clear cart
-      await tx.cartItem.deleteMany({
-        where: {
-          cartId: cart.id,
         },
       });
 
@@ -163,4 +214,78 @@ const createOrder = async (req, res) => {
   }
 };
 
-module.exports = { createOrder };
+const updateOrder = async (req, res) => {
+  try {
+    const orderId = req.params.id;
+    const { paymentStatus, razorpayPaymentId } = req.body;
+    // console.log("paymentStatus", paymentStatus);
+    // console.log("razorpayPaymentId", razorpayPaymentId);
+    const order = await prisma.order.update({
+      where: {
+        id: orderId,
+      },
+      data: {
+        paymentStatus,
+        razorpayPaymentId,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Order updated successfully",
+      data: order,
+    });
+  } catch (error) {
+    console.error("Update order error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to update order",
+    });
+  }
+};
+
+const getMyOrders = async (req, res) => {
+  try {
+    // console.log("req.user-inside");
+    const userId = req.user?.userId;
+    // console.log("userId", userId);
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized. Please login.",
+      });
+    }
+
+    const orders = await prisma.order.findMany({
+      where: {
+        userId,
+      },
+      include: {
+        items: {
+          orderBy: {
+            createdAt: "asc",
+          },
+        },
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Orders fetched successfully",
+      data: orders,
+    });
+  } catch (error) {
+    console.error("Get my orders error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch orders",
+    });
+  }
+};
+
+module.exports = { createOrder, updateOrder, getOrderById, getMyOrders };
